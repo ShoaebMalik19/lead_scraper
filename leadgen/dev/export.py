@@ -11,7 +11,7 @@ from ..core.config import export_dir
 from ..core.export import save_csv, save_xlsx
 from .classify import hours_ago
 
-COLS = ["tier", "score", "why", "age_hours", "source", "channel", "title", "services", "budget_usd",
+COLS = ["id", "tier", "score", "why", "age_hours", "source", "channel", "title", "services", "budget_usd",
         "competition", "country", "company", "author", "contact_email", "url", "status", "snippet"]
 
 
@@ -23,7 +23,7 @@ def _rows(con, where: str, params: tuple, limit: int | None = None):
     for o in con.execute(sql, params):
         h = hours_ago(o["posted_at"])
         out.append({
-            "tier": o["tier"], "score": o["score"], "why": o["reasons"],
+            "id": o["id"], "tier": o["tier"], "score": o["score"], "why": o["reasons"],
             "age_hours": round(h, 1) if h is not None else None, "source": o["source"],
             "channel": o["channel"], "title": o["title"], "services": o["services"],
             "budget_usd": round(o["budget_usd"]) if o["budget_usd"] else None, "competition": o["competition"],

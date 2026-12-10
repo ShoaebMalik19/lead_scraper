@@ -1,27 +1,98 @@
 # Lead Scraper
 
-Two separate lead engines in one codebase. They share plumbing (crawler, email finder, Excel
-writer) but **never share data**: each has its own database, commands and export folder.
+Two separate lead tools in one download. Pick the one you need: they never mix.
 
-| | Finance | Dev |
+| | **Finance** | **Dev** |
 |---|---|---|
-| Finds | Small IB / VC / PE firms and their decision-makers | Businesses and people who need dev, automation, SEO, testing |
-| Command | `python -m leadgen finance <cmd>` | `python -m leadgen dev <cmd>` |
-| Database | `data/finance.db` | `data/dev.db` |
-| Exports | `exports/finance/` | `exports/dev/` |
-| Code | `leadgen/finance/` | `leadgen/dev/` |
+| Finds | Small investment banks, VC and PE firms (1-50 staff) in the US, Middle East, Europe/UK, and the decision-makers to call | People and businesses asking for a developer right now (websites, automation, SEO, testing, apps) |
+| Run it | double-click `finance.bat` (Mac: `./finance.sh`) | double-click `dev.bat` (Mac: `./dev.sh`) |
+| Excel appears in | `exports/finance/` | `exports/dev/` |
 
-Shared code lives in `leadgen/core/` and has no idea which scraper is calling it.
-
-## Setup (Windows, once)
-
-```powershell
-python -m venv .venv
-.venv\Scripts\python -m pip install -r requirements.txt
-copy .env.example .env      # then fill in the keys you have
-```
+Everything runs on **your own computer**. Nothing is uploaded anywhere. Free to run: the optional paid
+add-ons are clearly marked.
 
 ---
+
+## Quick start: no technical skills needed (10 minutes, once)
+
+### Step 1: Download it
+- **Easiest:** on the GitHub page click the green **Code** button, then **Download ZIP**. Unzip it somewhere
+  simple, like `Documents\lead_scraper`.
+- Or, if you have Git: `git clone https://github.com/ShoaebMalik19/lead_scraper.git`
+
+### Step 2: Set it up
+- **Windows:** open the folder and double-click **`setup.bat`**.
+  - If Python is missing it installs it for you. Then close the window and double-click `setup.bat` again.
+  - It asks for your **name and email**. The US SEC requires this to download its data. It is sent only to sec.gov.
+- **Mac:** open Terminal in the folder and run `chmod +x *.sh && ./setup.sh`.
+
+It ends with `READY.` If it says `NOT READY`, the lines marked `FAIL` say exactly what to fix.
+
+### Step 3: Get leads
+- **Finance:** double-click **`finance.bat`** (Mac: `./finance.sh`). It takes about 15-40 minutes; leave it running.
+  When it's done the folder with your Excel file opens by itself.
+- **Developer clients:** double-click **`dev.bat`** (Mac: `./dev.sh`). Takes a few minutes.
+
+Run finance **once a week**; dev **2-3 times a day**, because those posts go stale within hours.
+
+---
+
+## Prefer to just ask an AI? (Claude Code, Codex, Cursor...)
+
+Open the folder in your AI coding assistant and paste this:
+
+> Read AGENTS.md in this folder and set this project up for me on this computer. My name is ____ and my
+> email is ____ (only for the SEC download header). Then get me **finance** leads for ____
+> (e.g. "VC and PE firms in the Middle East" / "all regions") and tell me where the Excel file is and
+> who I should call first. Ask me before spending any paid credits.
+
+The AI finds full instructions in [`AGENTS.md`](AGENTS.md): which command matches which request,
+how long each step takes, and how to fix common errors. Other things you can simply say:
+- *"Update my finance leads"* / *"only Europe and UK"* / *"only private equity"* / *"only Dubai"*
+- *"Give me the Excel again but include weaker leads too"*
+- *"This person asked not to be contacted: john@firm.com"*
+- *"Add my API key: ..."* (saved privately in `.env` on your computer only)
+
+---
+
+## Reading the finance Excel
+
+| Sheet | What it is | What to do |
+|---|---|---|
+| **Call List** | Founders, partners, MDs and C-level people at the best-matching firms, with a checked email and the **reason to call now** (e.g. *"Raising $5M for Fund II, 30 days ago; new firm; 6 employees"*) plus a link to the official filing as proof | Start at the top. Tier **A** = call today, **B** = this week |
+| **Fresh Raises** | Funds that raised money in the last 6 months, with the firm's phone and the named officers | Great for phone calls, even where no email is known |
+| **Firms** | Every matching firm, with its score and reasons | Background research and filtering |
+
+A new file is created on every run (the date is in the name), so old ones are never overwritten.
+
+**Honest coverage note:** the free data comes from the US SEC, so it's strongest for **US VC/PE firms**,
+plus foreign firms that raise money from US investors. Most **investment banks** and many Middle East / Europe
+firms only come through the optional **GetLeads** add-on below.
+
+## Optional add-ons (more leads)
+
+Each one is optional. Add a key by asking your AI (*"save my Brave key: ..."*) or run:
+`.venv\Scripts\python -m leadgen setup --set BRAVE_API_KEY=your_key` (Mac: `.venv/bin/python ...`).
+`python -m leadgen check` shows which ones are switched on.
+
+| Key | Unlocks | Cost | Get it |
+|---|---|---|---|
+| `GETLEADS_API_KEY` | Investment banks and non-US firms with verified work emails; the brief's exact filters (industry x country x 1-50 staff) | paid credits (~1 per contact; counting is free) | app.getleads.io, then API keys |
+| `BRAVE_API_KEY` | Finds websites for firms known only from a filing, which means more emails | free tier (2,000/month) | brave.com/search/api |
+| `COMPANIES_HOUSE_API_KEY` | UK firms and their directors | free | developer.company-information.service.gov.uk |
+| `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` | Dev only: Reddit posts from people needing a developer | free | reddit.com/prefs/apps, create a "script" app |
+
+## Updating to the newest version
+Downloaded the ZIP? Download it again and copy your old `data` folder and `.env` file into the new folder.
+Used git? Run `git pull`, then `setup.bat` again. Your leads and settings are kept either way.
+
+## Privacy and safety
+- Your leads (`data/`, `exports/`) and keys (`.env`) stay on your computer and are never uploaded, even if you push to GitHub (they're git-ignored).
+- When someone asks not to be contacted: `finance.bat suppress their@email.com`. They will never appear in an export again.
+
+---
+
+# Reference (details for the curious and for AI assistants)
 
 ## Finance scraper
 
