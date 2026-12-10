@@ -97,8 +97,36 @@ Run `refresh` weekly: Form ADV updates monthly, Form D quarterly, and websites a
 
 ## Dev scraper
 
-Being built: intent-first sources (people asking for a developer right now) plus businesses with
-broken or missing websites. See `leadgen/dev/`.
+**Intent first.** Only people who are asking for dev work *right now*, scored on how winnable the job is.
+
+### Sources
+| Source | What it gives | Key |
+|---|---|---|
+| Freelancer.com API | Live projects with budget, bid count, buyer country, skill tags | none |
+| Hacker News | Contract/freelance posts from the monthly "Who is hiring", plus "looking for a developer" asks | none |
+| Remotive + We Work Remotely | Remote contract / freelance / part-time dev roles (full-time skipped) | none |
+| Reddit | r/forhire, r/smallbusiness, r/shopify, r/SEO, r/n8n... and site-wide "need a website" searches | free Reddit app (`REDDIT_CLIENT_ID/SECRET`) |
+
+### Scoring (`leadgen/dev/classify.py`, plain lists you can edit)
+- **Intent**: hiring now (+35), contract listing (+28), asking for help (+22). Seller and "for hire" posts are dropped.
+- **Fit**: matches what you sell: `web` `ecommerce` `automation` `ai` `seo` `testing` `mobile`. Marketplace skill tags are trusted over free text. Non-dev work (sales, data entry, video, writing, CAD...) is dropped.
+- **Money**: budget ≥ $3k (+20) down to tiny budgets (−10). Under $100 is never above C.
+- **Freshness**: ≤6h (+20), ≤24h (+15), ≤3d (+8), older than a week (−15).
+- **Competition**: ≤5 bids (+12), 100+ bids (−30).
+- Equity-only, rev-share, unpaid, homework and full-time W-2 posts are disqualified.
+
+Tier **A** ≥ 65 (reply within the hour) · **B** ≥ 45 · **C** · **X** (skipped, with the reason)
+
+### Commands
+```powershell
+.venv\Scripts\python -m leadgen dev run                          # fetch all -> score -> Excel (run a few times a day)
+.venv\Scripts\python -m leadgen dev run --service automation ai  # only what you want to sell today
+.venv\Scripts\python -m leadgen dev fetch --source freelancer hn
+.venv\Scripts\python -m leadgen dev score                        # re-score after editing classify.py
+.venv\Scripts\python -m leadgen dev mark contacted 123 456       # track outreach (contacted/replied/won/lost/skip)
+.venv\Scripts\python -m leadgen dev stats
+```
+Export (`exports/dev/*.xlsx`): **Hot 48h** · **Open 7d** · **Skipped** (what was thrown out and why, for tuning).
 
 ---
 
