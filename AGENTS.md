@@ -114,7 +114,7 @@ are safe to send; `guessed` must be verified first and is not on the Call List.
 ```
 Services: `web ecommerce automation ai seo testing mobile`. Output: `exports/dev/dev-leads-*.xlsx`
 (Hot 48h, Open 7d, Skipped). Takes 3-8 minutes. Leads go stale fast; best run 2-3 times a day.
-Reddit needs `REDDIT_CLIENT_ID` and `REDDIT_CLIENT_SECRET` in `.env`; without them it is skipped.
+Sources: Freelancer.com, Hacker News, Remotive, We Work Remotely. All free, no keys needed.
 
 ## 5. Troubleshooting
 

@@ -4,7 +4,7 @@ import argparse
 from ..core.db import now
 from . import classify, export, store
 
-SOURCES = ["reddit", "freelancer", "hn", "jobboards"]
+SOURCES = ["freelancer", "hn", "jobboards"]
 SERVICES = list(classify.SERVICES)
 
 
@@ -33,10 +33,7 @@ def cmd_fetch(con, a):
     for src in chosen:
         print(f"  {src} ...")
         try:
-            if src == "reddit":
-                from .sources import reddit
-                s = reddit.run(con)
-            elif src == "freelancer":
+            if src == "freelancer":
                 from .sources import freelancer
                 s = freelancer.run(con, services=a.service, max_age_hours=a.max_age_hours)
             elif src == "hn":

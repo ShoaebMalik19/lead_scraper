@@ -28,8 +28,6 @@ KEYS = {
                                 "https://developer.company-information.service.gov.uk/"),
     "REACHER_URL": ("finance", "SMTP-verifies guessed emails (needs your own server)",
                     "https://github.com/reacherhq/check-if-email-exists"),
-    "REDDIT_CLIENT_ID": ("dev", "Reddit buyer posts (free 'script' app)", "https://www.reddit.com/prefs/apps"),
-    "REDDIT_CLIENT_SECRET": ("dev", "Reddit buyer posts (pair with REDDIT_CLIENT_ID)", "https://www.reddit.com/prefs/apps"),
 }
 
 

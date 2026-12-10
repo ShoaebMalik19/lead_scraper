@@ -12,7 +12,7 @@ CREATE TABLE IF NOT EXISTS opportunities (
     id           INTEGER PRIMARY KEY,
     key          TEXT UNIQUE NOT NULL,     -- <source>:<external id>
     content_hash TEXT,                     -- same post cross-posted elsewhere -> one lead
-    source       TEXT,                     -- reddit / freelancer / hn / remotive / wwr
+    source       TEXT,                     -- freelancer / hn / remotive / wwr
     channel      TEXT,                     -- e.g. r/forhire, freelancer:website
     url          TEXT,
     title        TEXT,

@@ -80,7 +80,6 @@ Each one is optional. Add a key by asking your AI (*"save my Brave key: ..."*) o
 | `GETLEADS_API_KEY` | Investment banks and non-US firms with verified work emails; the brief's exact filters (industry x country x 1-50 staff) | paid credits (~1 per contact; counting is free) | app.getleads.io, then API keys |
 | `BRAVE_API_KEY` | Finds websites for firms known only from a filing, which means more emails | free tier (2,000/month) | brave.com/search/api |
 | `COMPANIES_HOUSE_API_KEY` | UK firms and their directors | free | developer.company-information.service.gov.uk |
-| `REDDIT_CLIENT_ID` + `REDDIT_CLIENT_SECRET` | Dev only: Reddit posts from people needing a developer | free | reddit.com/prefs/apps, create a "script" app |
 
 ## Updating to the newest version
 Downloaded the ZIP? Download it again and copy your old `data` folder and `.env` file into the new folder.
@@ -176,7 +175,6 @@ Run `refresh` weekly: Form ADV updates monthly, Form D quarterly, and websites a
 | Freelancer.com API | Live projects with budget, bid count, buyer country, skill tags | none |
 | Hacker News | Contract/freelance posts from the monthly "Who is hiring", plus "looking for a developer" asks | none |
 | Remotive + We Work Remotely | Remote contract / freelance / part-time dev roles (full-time skipped) | none |
-| Reddit | r/forhire, r/smallbusiness, r/shopify, r/SEO, r/n8n... and site-wide "need a website" searches | free Reddit app (`REDDIT_CLIENT_ID/SECRET`) |
 
 ### Scoring (`leadgen/dev/classify.py`, plain lists you can edit)
 - **Intent**: hiring now (+35), contract listing (+28), asking for help (+22). Seller and "for hire" posts are dropped.
